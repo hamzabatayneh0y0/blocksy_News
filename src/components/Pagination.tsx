@@ -60,12 +60,23 @@ export default function ArticlePagination({
 }: Props) {
   const items = getPaginationItems(currentPage, lastIndex);
 
+  const isFirst = currentPage <= 1;
+  const isLast = currentPage >= lastIndex;
+
+  const pageHref = (page: number) =>
+    `?${new URLSearchParams({ sort, searchText, pageNumber: String(page) })}`;
+
+  const disabledClass = "pointer-events-none opacity-50";
+
   return (
     <Pagination className="m-auto">
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious
-            href={`?sort=${sort}&searchText=${searchText}&pageNumber=${currentPage - 1 > 0 ? currentPage - 1 : 1}`}
+            href={pageHref(Math.max(currentPage - 1, 1))}
+            aria-disabled={isFirst}
+            tabIndex={isFirst ? -1 : undefined}
+            className={isFirst ? disabledClass : undefined}
           />
         </PaginationItem>
 
@@ -75,7 +86,7 @@ export default function ArticlePagination({
               <PaginationEllipsis />
             ) : (
               <PaginationLink
-                href={`?sort=${sort}&searchText=${searchText}&pageNumber=${item}`}
+                href={pageHref(item)}
                 isActive={item === currentPage}
               >
                 {item}
@@ -86,7 +97,10 @@ export default function ArticlePagination({
 
         <PaginationItem>
           <PaginationNext
-            href={`?sort=${sort}&searchText=${searchText}&pageNumber=${currentPage + 1 > lastIndex ? currentPage + 1 : 1}`}
+            href={pageHref(Math.min(currentPage + 1, lastIndex))}
+            aria-disabled={isLast}
+            tabIndex={isLast ? -1 : undefined}
+            className={isLast ? disabledClass : undefined}
           />
         </PaginationItem>
       </PaginationContent>
