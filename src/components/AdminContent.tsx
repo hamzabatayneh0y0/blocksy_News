@@ -125,7 +125,7 @@ export default function AdminContent({
       <div className="py-12">
         <ArticlePagination
           currentPage={currentPage}
-          lastIndex={currentPage}
+          lastIndex={totalPages}
           searchText={searchText}
           sort={sort}
         />
